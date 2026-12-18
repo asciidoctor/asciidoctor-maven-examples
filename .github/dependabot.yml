@@ -6,6 +6,8 @@ updates:
       - "/*-example"
       - "/java-extension-example/*"
       - "/tests"
+      - "/.github/maven/3"
+      - "/.github/maven/4"
     open-pull-requests-limit: 10
     schedule:
       interval: "weekly"
@@ -24,7 +26,14 @@ updates:
       maven-plugins:
         patterns:
           - "org.apache.maven.plugins:*"
+      # Maven versions that CI uses (.github/maven/3 and .github/maven/4), in a single PR
+      maven:
+        patterns:
+          - "org.apache.maven:apache-maven"
     ignore:
+      # Keeps the Maven 3 build on Maven 3
+      - dependency-name: "org.apache.maven:apache-maven"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "com.googlecode.maven-download-plugin:download-maven-plugin"
       - dependency-name: "org.jruby:jruby"
         update-types: ["version-update:semver-major"]
