@@ -15,6 +15,9 @@ updates:
       jruby:
         patterns:
           - "org.jruby:jruby"
+      asciidoctorj:
+        patterns:
+          - "org.asciidoctor:asciidoctorj"
       asciidoctorj-pdf:
         patterns:
           - "org.asciidoctor:asciidoctorj-pdf"
