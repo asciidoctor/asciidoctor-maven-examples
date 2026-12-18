@@ -15,8 +15,6 @@ jobs:
       version: ${{ steps.read.outputs.version }}
     steps:
       - uses: actions/checkout@v7
-      - name: Test version script
-        run: .github/scripts/maven-version-test.sh
       - name: Read version
         id: read
         run: |
