@@ -26,6 +26,10 @@ updates:
       maven-plugins:
         patterns:
           - "org.apache.maven.plugins:*"
+      # Maven versions that CI uses (.github/maven/3 and .github/maven/4), in a single PR
+      maven:
+        patterns:
+          - "org.apache.maven:apache-maven"
     ignore:
       # Keeps the Maven 3 build on Maven 3
       - dependency-name: "org.apache.maven:apache-maven"
