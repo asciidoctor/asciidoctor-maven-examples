@@ -8,7 +8,22 @@ on:
       - main
 
 jobs:
+  maven-version:
+    name: Read Maven 3 version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test version script
+        run: .github/scripts/maven-version-test.sh
+      - name: Read version
+        id: read
+        run: |
+          version="$(.github/scripts/maven-version.sh .github/maven/3/pom.xml)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
   build:
+    needs: maven-version
     name: Build Maven 3
     strategy:
       fail-fast: false
@@ -23,7 +38,7 @@ jobs:
           - 17
           - 21
         maven:
-          - 3.9.9
+          - ${{ needs.maven-version.outputs.version }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: s4u/setup-maven-action@v1.22.0
@@ -50,6 +65,11 @@ jobs:
         run: brew install graphviz
       - name: Environment
         run: mvn -version
+      - name: Check Maven version
+        shell: bash
+        env:
+            expected_version: ${{ matrix.maven }}
+        run: mvn -version | grep -F "Apache Maven $expected_version "
       - name: Clean all modules
         run: mvn -B clean
       - name: Set MAVEN_HOME and Test (Windows)
